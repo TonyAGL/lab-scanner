@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Authorized Lab Scanner</title>
+</head>
+<body>
+    <h1>Authorized Lab Scanner</h1>
+
+    <p>This tool may only be used against approved lab targets.</p>
+    <p><strong>Target:</strong> {{ target }}</p>
+
+    <form method="POST" action="/scan">
+        <button type="submit">Run Lab Scan</button>
+    </form>
+
+    {% if status %}
+        <h2>{{ status }}</h2>
+    {% endif %}
+
+    {% if ports %}
+        <h2>Open Ports</h2>
+        <ul>
+        {% for port in ports %}
+            <li>
+                Port {{ port.port }}/{{ port.protocol }}
+                — {{ port.service }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
