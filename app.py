@@ -4,8 +4,7 @@ import xml.etree.ElementTree as ET
 
 app = Flask(__name__)
 
-# Replace this with the approved lab host provided by your instructor.
-LAB_TARGET = "<lab-host>"
+LAB_TARGET = "approved-lab-host"
 
 @app.route("/")
 def home():
